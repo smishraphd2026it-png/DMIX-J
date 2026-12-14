@@ -1,0 +1,237 @@
+{
+  "title": "DMIX-J: Unsupervised Hyperspectral Band Selection via Group-Constrained Spectral-Spatial Reconstruction",
+  "selector_seeds": [
+    42,
+    123,
+    2024
+  ],
+  "partition_seeds": [
+    42,
+    123,
+    2024,
+    3407,
+    777
+  ],
+  "band_budgets": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "primary_budget": {
+    "IP": 15,
+    "PaviaU": 10,
+    "Salinas": 15
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 32,
+    "patch_size": 8,
+    "lr": 0.0001,
+    "cosine_t_max": 100,
+    "eta_min": 1e-05,
+    "tau_anneal_epochs": 79,
+    "monitor_every": 5,
+    "monitor_from_epoch": 30,
+    "ridge_alpha": 0.001,
+    "cvar_level": 0.95,
+    "decoder_hidden_channels": 64,
+    "article_schedule": {
+      "lr": 0.001,
+      "step_size": 5,
+      "gamma": 0.1
+    }
+  },
+  "evaluation": {
+    "svm_C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ],
+    "svm_gamma_grid": [
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "inner_cv_folds": 5,
+    "epf_radius": 3,
+    "epf_epsilon": 0.01
+  },
+  "datasets": {
+    "IP": {
+      "folder": "IndianPines",
+      "L": 185,
+      "files": {
+        "cube": "19920612_AVIRIS_IndianPine_Site3.tif",
+        "gt": "19920612_AVIRIS_IndianPine_Site3_gr.tif"
+      },
+      "sha256": {
+        "cube": "d995a8ace3b9258269e0e6fe780e2bd39fadc1a49192fd67c3ddee0b77e373e5",
+        "gt": "363b829406adbe953235c253bb20c63b8ad76a8ac62c00443cdf0c9eee45c3c5"
+      },
+      "excluded_channels_1_based": [
+        [
+          1,
+          3
+        ],
+        [
+          103,
+          112
+        ],
+        [
+          148,
+          165
+        ],
+        [
+          217,
+          220
+        ]
+      ],
+      "fit_pixel_rows": [
+        0,
+        112
+      ],
+      "monitor_pixel_rows": [
+        113,
+        129
+      ],
+      "fit_patches": 14628,
+      "cae_kernels": [
+        58,
+        65
+      ],
+      "calibration_checkpoint": "checkpoints/calibration_cae_IP_seed42.pt",
+      "partition_rule": "floor(10%) of each class, minimum one, numpy default_rng(seed) permutation",
+      "partition_digests": {
+        "42": {
+          "train": "87dbf56111b2285064272a38daad17a7037d63e6bfef95bd0a0ec350bd2142c3",
+          "test": "b5bfbb833f7cda79ab16ab364a71ee967501ab5df0cbe0e6cec6c4c18ef13ee6"
+        },
+        "123": {
+          "train": "d21492ee9551196e42d9a7ac4eaffce99fb827f6b55ee8ce76c940a0486fb759",
+          "test": "ae44dd2a3484204358498e47153ab77b49a5a34a5874d8ff4f39b6f5bfc10cfe"
+        },
+        "2024": {
+          "train": "b90e6ad829d7b84cd6e4ba3f752e731e4c89b67526301fb1534e4753ad18c4a6",
+          "test": "e6e8e23eb0f9cf44517039e3995415b2aee8248edb99ca6196a95c6037633ea6"
+        },
+        "3407": {
+          "train": "9e675bfa1bb13d8abcd5e957d44f69d23957c8c2e7ff258c72b440d0438a45f0",
+          "test": "11d0e9d18ec10d86160af30e1f4dc1d416768b75bec11c8cdae8dd5e08bfb0c8"
+        },
+        "777": {
+          "train": "aa34efd116a19d16e0746a5b1048f6172b49e5316ed2d1747bf04c88f34c104b",
+          "test": "b64dfa31bbc432b7bbe488502be26cb6b2d64b4b5f97195059145cab143ad837"
+        }
+      }
+    },
+    "PaviaU": {
+      "folder": "PaviaU",
+      "L": 103,
+      "files": {
+        "cube": "PaviaU.mat",
+        "gt": "PaviaU_gt.mat"
+      },
+      "mat_key": "paviaU",
+      "gt_key": "paviaU_gt",
+      "sha256": {
+        "cube": "28447fa87f7a5797845e9a189c0da85e23b1d06a4ba7361e5ff44efbf834d2fb",
+        "gt": "23f6a426928f9b32984adffe659e29f554f9fb6c93b5a107528d308d5087a829"
+      },
+      "fit_origin_seed": 20261010,
+      "fit_patches": 14628,
+      "capped_class": 2,
+      "cae_kernels": [
+        40,
+        33
+      ],
+      "calibration_checkpoint": "checkpoints/calibration_cae_PaviaU_seed42.pt",
+      "partition_rule": "floor(10%) of each class, class 2 capped at 1000, numpy default_rng(seed)",
+      "partition_digests": {
+        "42": {
+          "train": "ca1ebbe3e2d9faee76c7d1632ce38d03ff44903aa3dae56f20b435738391b71f",
+          "test": "87bea5c3d057307a3cfe40ee5e06482de89db0921d4484bfc58f8e0e559058f5"
+        },
+        "123": {
+          "train": "314b357f87f9eae008b542723ecac8f30bfba7877daf46e2de102e99bb2e4f47",
+          "test": "50e95d338b2b6901b72fb56e837ae9d747582da4588ee2e948daaa0bec1d88f3"
+        },
+        "2024": {
+          "train": "aa377f491d65292c333d363c8467439bf16bddf14eb0c5109269f050e8343c2c",
+          "test": "d0728a8c2cfd69b468d20ba522f9506714efd9d2ba9d9b6a25390f3904828234"
+        },
+        "3407": {
+          "train": "60630853cacd28b91f3f058678050897b80f9dca1bdb5795723389e57b18c145",
+          "test": "9b1b7711dd93821b7922ea1a4ae6f2754af8e8258b20d2bb3068b087ce897f2b"
+        },
+        "777": {
+          "train": "4856de33454488f41b951cf852029b539cf5471f6d8a3994787d5becf7467f0b",
+          "test": "c677cbe4320a0670bba9d6dd561f86f3d635c7c9bd48fc9907495f2787a468f5"
+        }
+      }
+    },
+    "Salinas": {
+      "folder": "Salinas",
+      "L": 204,
+      "files": {
+        "cube": "Salinas_corrected.mat",
+        "gt": "Salinas_gt.mat"
+      },
+      "mat_key": "salinas_corrected",
+      "gt_key": "salinas_gt",
+      "sha256": {
+        "cube": "5ec1c0d22f56d18ecd336f8e35735863c0f160682e04e0c18ef3f89a3334d87d",
+        "gt": "ecfab4d31ef5553f097943235d8ea502038eb4a2067b2ad10b33e37c949955e2"
+      },
+      "fit_origin_seed": 20261010,
+      "fit_patches": 14628,
+      "capped_class": 8,
+      "cae_kernels": [
+        40,
+        33
+      ],
+      "calibration_checkpoint": "checkpoints/calibration_cae_Salinas_seed42.pt",
+      "partition_rule": "floor(10%) of each class, class 8 capped at 1000, numpy default_rng(seed)",
+      "partition_digests": {
+        "42": {
+          "train": "57afe428266136b072e5c2a736b84bc65ea65c950b593f4d4b1e8eea09de7766",
+          "test": "bd8eab4fe0a1e79c511706ac2c87daa8f44f27ed31ddd31b1c9ab921e2c60d75"
+        },
+        "123": {
+          "train": "93f8a4684e592081b000bd30455cedad4b9657aabe9cde0136c3d972b153c5bd",
+          "test": "11c1bc1b25df93a94b9cce401915952b022905b8dedecbe156aff74939906d67"
+        },
+        "2024": {
+          "train": "b9957c87f93bbb1908716943b767ff771c6279b6c3c92dddadc6472c10066d83",
+          "test": "ff72fb60a3ffa6c035f4be867ee128e827faa922e859724b26c78d61ef381925"
+        },
+        "3407": {
+          "train": "66df0d8cedd019980135e258f85345a7e103bb57f6ec5e8cb5049b570477a9d8",
+          "test": "392931bef4380ded3d9432d86b9a0cc3d5a4e5b8efd481f69c4b8c24377a3ba6"
+        },
+        "777": {
+          "train": "3869524f242778aef0c7776e046912f59da29876dd5b2a1e7dd7a40b1e2e5d69",
+          "test": "e52338dd66db0767c2bcfe5dc9d79f38ac0cf24fc5d472805a19d7c109f86fbd"
+        }
+      }
+    }
+  }
+}
